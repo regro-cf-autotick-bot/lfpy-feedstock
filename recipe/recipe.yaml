@@ -60,9 +60,9 @@ tests:
   - requirements:
       run:
         - pytest
+        # neuron's mpi variants bring their own matching compiler
         - if: linux
           then: make
-        - ${{ compiler('cxx') }}
     script:
       - pytest -vsx --pyargs LFPy
 

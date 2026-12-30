@@ -35,7 +35,7 @@ requirements:
     - setuptools >=61.0
     - numpy
     # pin the mpi variant: nompi neuron has no compiler dependency, which breaks nrnivmodl
-    - neuron * mpi_${{ mpi }}_*
+    - neuron >=9.0.1 mpi_${{ mpi }}_*
     - ${{ mpi }}
     - lfpykit >=0.6.2
   run:

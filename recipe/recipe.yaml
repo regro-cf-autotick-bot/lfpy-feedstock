@@ -12,8 +12,6 @@ package:
 source:
   url: https://pypi.org/packages/source/l/lfpy/lfpy-${{ version }}.tar.gz
   sha256: b81e429f396abeb8c6200dd80f944e74969689a548ddb97a7879ad3d6a335557
-  patches:
-    - 483.patch
 
 build:
   number: ${{ build }}
@@ -32,9 +30,9 @@ requirements:
   host:
     - python
     - pip
-    - cython >=0.20
-    - poetry-core
-    - poetry
+    - cython >=3.0
+    - poetry-core >=1.0.0
+    - setuptools >=61.0
     - numpy
     - neuron
     - ${{ mpi }}

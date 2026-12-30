@@ -34,7 +34,8 @@ requirements:
     - poetry-core >=1.0.0
     - setuptools >=61.0
     - numpy
-    - neuron
+    # pin the mpi variant: nompi neuron has no compiler dependency, which breaks nrnivmodl
+    - neuron * mpi_${{ mpi }}_*
     - ${{ mpi }}
     - lfpykit >=0.6.2
   run:
@@ -60,7 +61,7 @@ tests:
   - requirements:
       run:
         - pytest
-        # neuron's mpi variants bring their own matching compiler
+        # neuron's mpi variant (pinned in host) brings its own matching compiler
         - if: linux
           then: make
     script:
